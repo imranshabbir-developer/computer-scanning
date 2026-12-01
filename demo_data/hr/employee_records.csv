@@ -1,0 +1,4 @@
+emp_id,full_name,pan_synthetic,aadhaar_synthetic,note
+EMP-2001,Demo User Alpha,PQRPT1111A,999999990019,UIDAI test aadhaar
+EMP-2002,Demo User Beta,LMNPK2222B,123456789012,invalid checksum candidate
+EMP-2003,Demo User Gamma,ZZZZZ0000Z,111122223333,starts with 1 — should be ignored

@@ -1,0 +1,13 @@
+SYNTHETIC TEST DATA — NOT REAL IDENTITIES
+
+Employee roster for DDP demo only.
+
+Name: Test Employee One
+Employee ID: EMP-1001
+PAN (synthetic): ABCPD1234E
+Aadhaar (UIDAI test): 9999 9999 0019
+
+Name: Test Employee Two
+Employee ID: EMP-1002
+Notes: Onboarding packet references identifier AABPL5678C
+Contact notes mention another test Aadhaar 2345-6789-0128 which fails checksum on purpose.

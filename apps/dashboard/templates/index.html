@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>{{ app_name }}</h1>
+        <p class="lede">File-source discovery for PAN and Aadhaar candidates. Findings are masked; scan only authorized paths.</p>
+      </div>
+      <button id="refreshBtn" class="btn primary" type="button">Refresh</button>
+    </header>
+
+    <section class="metrics" id="summaryCards" aria-label="Scan summary"></section>
+
+    <main class="workspace">
+      <section class="surface">
+        <header class="surface-head">
+          <h2>Register source</h2>
+          <p>Validate a folder or mounted share on this machine before scanning.</p>
+        </header>
+        <form id="sourceForm" class="source-form" autocomplete="off">
+          <label>Name
+            <input name="name" required maxlength="255" placeholder="Finance share" />
+          </label>
+          <label>Type
+            <select name="source_type">
+              <option value="local">Local folder</option>
+              <option value="agent">Endpoint agent folder</option>
+              <option value="mfp_drop">Scanner / MFP drop folder</option>
+              <option value="mounted_share">Mounted SMB / NFS share</option>
+              <option value="smb">SMB / CIFS (mounted path)</option>
+              <option value="nfs">NFS (mounted path)</option>
+              <option value="sftp">SFTP (agentless)</option>
+              <option value="ftp">FTP (agentless, insecure)</option>
+            </select>
+          </label>
+          <label>Path / remote directory
+            <input name="root_path" required maxlength="1024" placeholder="D:\shares\hr or /incoming" />
+          </label>
+          <div class="sftp-only hidden" id="sftpFields">
+            <label>Host <input name="host" maxlength="255" placeholder="files.example.local" /></label>
+            <label>Port <input name="port" type="number" min="1" max="65535" value="22" /></label>
+            <label>Username <input name="username" maxlength="255" autocomplete="username" /></label>
+            <label>Password <input name="password" type="password" maxlength="512" autocomplete="new-password" /></label>
+          </div>
+          <button class="btn primary" type="submit">Validate &amp; save</button>
+        </form>
+        <p class="note">Secrets are never returned by the API. Unsupported files are recorded with an explicit skip reason.</p>
+      </section>
+
+      <section class="surface">
+        <header class="surface-head">
+          <h2>Sources</h2>
+          <p>Configured roots available for discovery.</p>
+        </header>
+        <div id="sourcesTable" class="table-wrap">Loading…</div>
+      </section>
+
+      <section class="surface wide">
+        <header class="surface-head">
+          <h2>Scan jobs</h2>
+          <p>Latest runs with discovery and detection counts.</p>
+        </header>
+        <div id="scansTable" class="table-wrap">Loading…</div>
+        <div class="pager" id="scansPagination" aria-label="Scan jobs pagination"></div>
+      </section>
+
+      <section class="surface wide">
+        <header class="surface-head">
+          <h2>Findings</h2>
+          <p>Masked evidence only — raw identifiers are not stored or shown.</p>
+        </header>
+        <div class="table-toolbar" id="findingsToolbar">
+          <label class="toolbar-field grow">Search
+            <input id="findingsSearch" type="search" placeholder="Search source, file, path, type, evidence…" autocomplete="off" />
+          </label>
+          <label class="toolbar-field">Type
+            <select id="findingsTypeFilter">
+              <option value="">All types</option>
+              <option value="PAN">PAN</option>
+              <option value="AADHAAR">Aadhaar</option>
+            </select>
+          </label>
+          <label class="toolbar-field">Validation
+            <select id="findingsValidationFilter">
+              <option value="">All statuses</option>
+              <option value="validated">validated</option>
+              <option value="candidate">candidate</option>
+              <option value="unverified">unverified</option>
+            </select>
+          </label>
+          <label class="toolbar-field">Source
+            <select id="findingsSourceFilter">
+              <option value="">All sources</option>
+            </select>
+          </label>
+        </div>
+        <div id="findingsTable" class="table-wrap">Loading…</div>
+        <div class="pager" id="findingsPagination" aria-label="Findings pagination"></div>
+      </section>
+    </main>
+
+    <footer class="status-bar">
+      <span>Phase 1 MVP · deterministic detectors · authorized scanning only</span>
+    </footer>
+  </div>
+
+  <div id="appModal" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-modal-dismiss="true"></div>
+    <div class="modal-window" role="document">
+      <div class="modal-titlebar">
+        <h3 id="modalTitle" class="modal-title">Message</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalGlyph" class="modal-glyph info" aria-hidden="true"></div>
+        <p id="modalMessage" class="modal-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-btn" id="modalCancelBtn">No</button>
+        <button type="button" class="btn modal-btn modal-btn-primary" id="modalOkBtn">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

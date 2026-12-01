@@ -1,0 +1,2 @@
+This document has no identity numbers.
+It exists to verify clean files are scanned without findings.

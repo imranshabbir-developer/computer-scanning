@@ -1,0 +1,34 @@
+Hi Naveed sb,
+
+I had the discovery call with Upwork client today regarding their data discovery platform requirement. Here is a summary of the discussion, our plan for next week, and where I could use your support.
+
+1. Client requirement
+The client wants a platform that can discover and track sensitive personal data, mainly PAN and Aadhaar numbers, across their entire data estate. For the first phase, the focus is on file sources:
+- Local Windows/Linux folders on application, file and SFTP servers (via agent)
+- SMB/CIFS, NAS and NFS shares
+- FTP/SFTP servers where an agent cannot be installed (agentless)
+- Scanner/MFP scan-to-folder drop locations
+- Employee laptops and desktops (via agent)
+- PST/OST email archives found on shares and endpoints
+2. What the client wants next
+The client wants to see whether our team has a clear understanding of how such a tool should be designed and built. They have asked for a demonstration next week, so this is effectively our first evaluation.
+
+3. Our plan
+- Owners: Imran and Rameez
+- Deadline: Tuesday, 1 December (internal readiness)
+- I have already prepared an initial working POC framework, so the team is building on a tested base rather than starting from scratch. It already covers local/agent scanning, mounted shares, FTP, PST files, Aadhaar/PAN detection and incremental scanning.
+
+Proposed timeline:
+- Thu, 26 Nov: Team walkthrough of the framework, environment setup and task split
+- Fri, 27 Nov: Test SMB and SFTP connectors, prepare realistic demo data
+- Mon, 30 Nov: Internal dry run, fixes and a simple results dashboard
+- Tue, 1 Dec: Final demo ready, shared with you for review before the client session
+- Wed, 2 Dec: Client Demo
+
+4. What we will demonstrate
+- A working MVP use case that demonstrate the team has understanding of the data discovery tool.
+
+Note:
+This is Phase 1 of a much larger scope that extends to databases, object storage, cloud artifacts, OCR and ongoing compliance monitoring. With data protection regulations tightening, this need will only grow for the client. If we deliver a strong demo, I see real potential to turn this into a long-term partnership, including build, deployment and ongoing support.
+
+I will share a progress demo on Tuesday before it goes to the client. Happy to discuss in more detail whenever convenient.

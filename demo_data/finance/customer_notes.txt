@@ -1,0 +1,5 @@
+Finance shared-drive notes (synthetic)
+
+Customer refund discussion referenced PAN XYZPK9999Q in an email paste.
+Another line contains a random 12-digit sequence 888877776665 which is not Verhoeff-valid.
+No production customer identifiers are present in this fixture.
